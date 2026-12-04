@@ -5054,10 +5054,31 @@ def invoice_to_einvoice_excel(invoices):
                 float(rounded_total),
             ]
         )
-
         # ====================================================
         # ROW 2 - PARKING + TOLL ONLY
         # ====================================================
+
+        row2_taxable_amount = (
+            parking + toll
+            if taxable_amount == Decimal("0")
+            else Decimal("0")
+        )
+
+        row2_parking = (
+            Decimal("0")
+            if taxable_amount == Decimal("0")
+            else parking
+        )
+
+        row2_toll = (
+            Decimal("0")
+            if taxable_amount == Decimal("0")
+            else toll
+        )
+
+        row2_parking_toll_total = (
+            row2_parking + row2_toll
+        )
 
         sheet.append(
             [
@@ -5075,11 +5096,11 @@ def invoice_to_einvoice_excel(invoices):
                 0,
                 0,
                 0,
-                float(parking),
-                float(toll),
+                float(row2_parking),
+                float(row2_toll),
                 0,
-                float(parking + toll),
-                0,
+                float(row2_parking_toll_total),
+                float(row2_taxable_amount),
                 0,
                 0,
                 0,
